@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEDNEX | ربط التكنولوجيا الطبية وتمكين المهندسين</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0A192F;
+      --navy-light: #112240;
+      --turquoise: #00B4D8;
+      --turquoise-dark: #0096C7;
+      --bg: #F4F7FA;
+      --surface: #FFFFFF;
+      --text: #0F172A;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --danger: #DC2626;
+      --warning: #D97706;
+      --success: #059669;
+      --radius: 14px;
+      --shadow: 0 10px 30px -10px rgba(10, 25, 47, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'IBM Plex Sans Arabic', 'Cairo', 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { text-decoration: none; color: inherit; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Navbar */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(10, 25, 47, 0.97);
+      backdrop-filter: blur(10px);
+      color: #fff;
+      border-bottom: 1px solid rgba(0, 180, 216, 0.25);
+    }
+    .nav-wrap {
+      max-width: 1320px; margin: 0 auto;
+      padding: 12px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .logo-badge {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--turquoise), #0284C7);
+      display: grid; place-items: center; font-weight: 800; font-size: 18px; color: #fff;
+      box-shadow: 0 4px 14px rgba(0, 180, 216, 0.4);
+    }
+    .brand-title { font-weight: 800; font-size: 20px; letter-spacing: 0.5px; }
+    .brand-sub { font-size: 11px; color: #94A3B8; display: block; }
+
+    nav.main-nav {
+      display: flex; gap: 6px; flex-wrap: wrap; align-items: center;
+    }
+    .nav-btn {
+      background: transparent; border: none; color: #CBD5E1;
+      padding: 7px 12px; border-radius: 8px; font-size: 13.5px; font-weight: 600;
+      cursor: pointer; transition: 0.2s;
+    }
+    .nav-btn:hover, .nav-btn.active {
+      background: rgba(0, 180, 216, 0.18); color: #fff;
+    }
+    .nav-btn.active { border-bottom: 2px solid var(--turquoise); }
+
+    .nav-actions { display: flex; gap: 8px; align-items: center; }
+    .lang-btn {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+      color: #fff; padding: 6px 12px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 13px;
+    }
+    .role-select {
+      background: var(--navy-light); color: #fff; border: 1px solid var(--turquoise);
+      padding: 6px 10px; border-radius: 8px; font-size: 13px; font-weight: 600;
+    }
+
+    /* Container & Views */
+    .container { max-width: 1320px; margin: 0 auto; padding: 24px 18px 64px; }
+    .view { display: none; animation: fadeIn 0.25s ease; }
+    .view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #0F294A 60%, #093B54 100%);
+      color: #fff; border-radius: 22px; padding: 48px 32px;
+      position: relative; overflow: hidden; box-shadow: var(--shadow);
+      margin-bottom: 32px;
+    }
+    .hero-badge {
+      display: inline-block; background: rgba(0, 180, 216, 0.18);
+      border: 1px solid rgba(0, 180, 216, 0.45); color: #67E8F9;
+      padding: 5px 14px; border-radius: 99px; font-size: 13px; font-weight: 600; margin-bottom: 14px;
+    }
+    .hero h1 { font-size: clamp(26px, 4vw, 42px); font-weight: 800; line-height: 1.25; margin-bottom: 14px; }
+    .hero p { color: #CBD5E1; max-width: 720px; font-size: 16.5px; margin-bottom: 26px; }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      padding: 11px 20px; border-radius: 10px; font-weight: 700; font-size: 14px;
+      border: none; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-primary { background: var(--turquoise); color: var(--navy); }
+    .btn-primary:hover { background: #38BDF8; transform: translateY(-1px); }
+    .btn-outline { background: rgba(255,255,255,0.08); color: #fff; border: 1px solid rgba(255,255,255,0.25); }
+    .btn-outline:hover { background: rgba(255,255,255,0.16); }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-navy:hover { background: var(--navy-light); }
+
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px; margin-top: 32px; padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+    }
+    .stat-box h3 { font-size: 26px; color: var(--turquoise); font-weight: 800; }
+    .stat-box span { font-size: 13px; color: #CBD5E1; }
+
+    /* Section Headings */
+    .sec-head {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      flex-wrap: wrap; gap: 12px; margin-bottom: 20px;
+    }
+    .sec-head h2 { font-size: 24px; color: var(--navy); font-weight: 800; }
+    .sec-head p { color: var(--muted); font-size: 14.5px; }
+
+    /* Cards & Grids */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 18px; }
+    @media (max-width: 500px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      transition: 0.2s; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: #BAE6FD; }
+    .tag {
+      display: inline-block; padding: 3px 10px; border-radius: 6px;
+      font-size: 12px; font-weight: 700; background: #E0F2FE; color: #0369A1; margin-bottom: 8px;
+    }
+    .tag.warn { background: #FEF3C7; color: #B45309; }
+    .tag.danger { background: #FEE2E2; color: #B91C1C; }
+    .tag.success { background: #D1FAE5; color: #047857; }
+
+    /* Filters */
+    .filter-bar {
+      background: var(--surface); padding: 14px; border-radius: var(--radius);
+      border: 1px solid var(--border); display: flex; gap: 10px; flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .filter-bar input, .filter-bar select {
+      padding: 9px 13px; border: 1px solid var(--border); border-radius: 9px;
+      font-size: 14px; flex: 1; min-width: 190px;
+    }
+
+    /* Equipment Detail Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(10, 25, 47, 0.72);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 200;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff; border-radius: 18px; max-width: 880px; width: 100%;
+      max-height: 90vh; overflow-y: auto; padding: 26px; position: relative;
+    }
+    .modal-close {
+      position: sticky; top: 0; float: left; background: #F1F5F9; border: none;
+      width: 34px; height: 34px; border-radius: 50%; font-weight: 800; cursor: pointer;
+    }
+    html[dir="ltr"] .modal-close { float: right; }
+
+    .detail-block {
+      margin-top: 16px; padding: 14px; border-radius: 10px;
+      background: #F8FAFC; border: 1px solid var(--border);
+    }
+    .detail-block h4 { color: var(--navy); margin-bottom: 6px; font-size: 15.5px; }
+    .safety-box {
+      background: #FEF2F2; border: 1px solid #FECACA; border-right: 4px solid var(--danger);
+      padding: 14px; border-radius: 10px; margin-top: 14px; color: #7F1D1D;
+    }
+    html[dir="ltr"] .safety-box { border-right: 1px solid #FECACA; border-left: 4px solid var(--danger); }
+
+    /* AI Chat */
+    .ai-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; overflow: hidden; box-shadow: var(--shadow);
+    }
+    .ai-header {
+      background: var(--navy); color: #fff; padding: 16px 20px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    .level-pills { display: flex; gap: 6px; }
+    .lvl-btn {
+      padding: 6px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.25);
+      background: transparent; color: #fff; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .lvl-btn.active { background: var(--turquoise); color: var(--navy); border-color: var(--turquoise); }
+    .chat-log {
+      height: 360px; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 12px;
+      background: #F8FAFC;
+    }
+    .msg {
+      max-width: 82%; padding: 12px 16px; border-radius: 14px; font-size: 14.5px; white-space: pre-line;
+    }
+    .msg.ai { background: #fff; border: 1px solid var(--border); align-self: flex-start; }
+    .msg.user { background: var(--navy); color: #fff; align-self: flex-end; }
+    .chat-input-row {
+      display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--border); background: #fff;
+    }
+    .chat-input-row input {
+      flex: 1; padding: 10px 14px; border: 1px solid var(--border); border-radius: 10px; font-size: 14px;
+    }
+    .quick-prompts {
+      padding: 10px 16px; background: #F1F5F9; display: flex; gap: 8px; flex-wrap: wrap;
+    }
+    .qp-btn {
+      background: #fff; border: 1px solid var(--border); border-radius: 99px;
+      padding: 5px 12px; font-size: 12px; cursor: pointer; font-weight: 600;
+    }
+    .qp-btn:hover { border-color: var(--turquoise); color: #0369A1; }
+
+    /* Tables */
+    table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; }
+    th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: start; font-size: 14px; }
+    th { background: #F1F5F9; color: var(--navy); font-weight: 700; }
+
+    footer {
+      background: var(--navy); color: #94A3B8; padding: 34px 18px; margin-top: 40px;
+      border-top: 3px solid var(--turquoise);
+    }
+    .footer-inner {
+      max-width: 1320px; margin: 0 auto; display: flex; justify-content: space-between;
+      flex-wrap: wrap; gap: 20px;
+    }
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; background: var(--navy); color: #fff;
+      padding: 12px 18px; border-radius: 10px; border-right: 4px solid var(--turquoise);
+      box-shadow: var(--shadow); display: none; z-index: 300; font-weight: 600; font-size: 14px;
+    }
+    html[dir="ltr"] .toast { right: auto; left: 20px; border-right: none; border-left: 4px solid var(--turquoise); }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <div class="brand" onclick="switchView('home')">
+      <div class="logo-badge">M</div>
+      <div>
+        <span class="brand-title">MEDNEX</span>
+        <span class="brand-sub" data-i18n="tagline">ربط التكنولوجيا الطبية. تمكين المهندسين.</span>
+      </div>
+    </div>
+
+    <nav class="main-nav" id="mainNav">
+      <button class="nav-btn active" data-view="home" onclick="switchView('home')" data-i18n="nav_home">الرئيسية</button>
+      <button class="nav-btn" data-view="equipment" onclick="switchView('equipment')" data-i18n="nav_eq">قاعدة الأجهزة الطبية</button>
+      <button class="nav-btn" data-view="ai" onclick="switchView('ai')" data-i18n="nav_ai">مساعد MEDNEX AI</button>
+      <button class="nav-btn" data-view="engineers" onclick="switchView('engineers')" data-i18n="nav_eng">سوق المهندسين</button>
+      <button class="nav-btn" data-view="marketplace" onclick="switchView('marketplace')" data-i18n="nav_mkt">سوق الأجهزة</button>
+      <button class="nav-btn" data-view="academy" onclick="switchView('academy')" data-i18n="nav_acad">الأكاديمية والدورات</button>
+      <button class="nav-btn" data-view="community" onclick="switchView('community')" data-i18n="nav_comm">المجتمع الهندسي</button>
+      <button class="nav-btn" data-view="companies" onclick="switchView('companies')" data-i18n="nav_comp">الشركات والاشتراكات</button>
+      <button class="nav-btn" data-view="dashboard" onclick="switchView('dashboard')" data-i18n="nav_dash">لوحة التحكم</button>
+      <button class="nav-btn" data-view="about" onclick="switchView('about')" data-i18n="nav_about">حول MEDNEX</button>
+    </nav>
+
+    <div class="nav-actions">
+      <select id="roleSelector" class="role-select" onchange="changeRole(this.value)" title="نوع الحساب">
+        <option value="engineer">حساب: مهندس طبي</option>
+        <option value="student">حساب: طالب هندسة</option>
+        <option value="company">حساب: شركة طبية</option>
+        <option value="instructor">حساب: مدرب معتمد</option>
+        <option value="admin">حساب: مدير المنصة</option>
+      </select>
+      <button class="lang-btn" onclick="toggleLang()" id="langBtn">English EN</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- 1. HOME VIEW -->
+  <section id="view-home" class="view active">
+    <div class="hero">
+      <span class="hero-badge" data-i18n="hero_badge">المنظومة المتكاملة للهندسة الطبية والتكنولوجيا الصحية</span>
+      <h1 data-i18n="hero_title">معرفتك. مسارك المهني. منظومتك للتكنولوجيا الطبية.</h1>
+      <p data-i18n="hero_sub">استكشف قاعدة بيانات الأجهزة الطبية، تعلّم عبر المساعد الهندسي الذكي، تواصل مع نخبة المهندسين والشركات، وابنِ مستقبلك المهني في الهندسة الطبية الحيوية.</p>
+      <div class="hero-btns">
+        <button class="btn btn-primary" onclick="switchView('equipment')" data-i18n="btn_explore">استكشاف الأجهزة الطبية</button>
+        <button class="btn btn-outline" onclick="switchView('ai')" data-i18n="btn_ask_ai">اسأل MEDNEX AI</button>
+        <button class="btn btn-outline" onclick="switchView('engineers')" data-i18n="btn_find_eng">ابحث عن مهندس</button>
+        <button class="btn btn-outline" onclick="switchView('dashboard')" data-i18n="btn_join">لوحة التحكم والانضمام</button>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-box"><h3>11+</h3><span data-i18n="stat_cats">تصنيفات سريرية للأجهزة</span></div>
+        <div class="stat-box"><h3>IEC 60601</h3><span data-i18n="stat_safe">التزام بمعايير السلامة الكهربائية</span></div>
+        <div class="stat-box"><h3>5 مستويات</h3><span data-i18n="stat_career">تدرج مهني من طالب إلى خبير</span></div>
+        <div class="stat-box"><h3>AI 24/7</h3><span data-i18n="stat_ai">مساعد هندسي ثنائي اللغة</span></div>
+      </div>
+    </div>
+
+    <div class="sec-head">
+      <div>
+        <h2 data-i18n="home_featured_eq">أبرز الأجهزة الطبية في الموسوعة</h2>
+        <p data-i18n="home_featured_eq_sub">مواصفات تقنية موثقة وفصل واضح بين الفحص التعليمي وصيانة الوكيل المعتمد</p>
+      </div>
+      <button class="btn btn-navy" onclick="switchView('equipment')" data-i18n="view_all">عرض الكل</button>
+    </div>
+    <div class="grid-3" id="homeEqGrid"></div>
+
+    <div class="sec-head" style="margin-top:36px;">
+      <div>
+        <h2 data-i18n="home_featured_eng">مهندسون طبيون معتمدون</h2>
+        <p data-i18n="home_featured_eng_sub">خدمات صيانة، معايرة، فحص وقائي، وتدريب سريري مستقل</p>
+      </div>
+      <button class="btn btn-navy" onclick="switchView('engineers')" data-i18n="view_all">عرض الكل</button>
+    </div>
+    <div class="grid-3" id="homeEngGrid"></div>
+  </section>
+
+  <!-- 2. MEDICAL EQUIPMENT DATABASE -->
+  <section id="view-equipment" class="view">
+    <div class="sec-head">
+      <div>
+        <h2 data-i18n="db_title">قاعدة بيانات الأجهزة الطبية (11 تصنيفاً)</h2>
+        <p data-i18n="db_sub">مرجع هندسي شامل يوضح مبدأ العمل، المكونات، الأعطال الشائعة، الصيانة الوقائية، وتحذيرات السلامة</p>
+      </div>
+    </div>
+    <div class="filter-bar">
+      <input type="text" id="eqSearch" placeholder="ابحث باسم الجهاز، الكود، أو المبدأ الفيزيائي..." oninput="renderEquipment()" />
+      <select id="eqCatFilter" onchange="renderEquipment()">
+        <option value="all">جميع التصنيفات السريرية (11)</option>
+      </select>
+    </div>
+    <div class="grid-3" id="equipmentGrid"></div>
+  </section>
+
+  <!-- 3. MEDNEX AI ASSISTANT -->
+  <section id="view-ai" class="view">
+    <div class="sec-head">
+      <div>
+        <h2 data-i18n="ai_title">مساعد MEDNEX AI – الذكاء الاصطناعي للهندسة الطبية</h2>
+        <p data-i18n="ai_sub">شرح مبادئ العمل، أكواد الأعطال، الدوائر الحيوية، وخطط التعلم مع أولوية قصوى لسلامة المرضى</p>
+      </div>
+    </div>
+    <div class="ai-box">
+      <div class="ai-header">
+        <div>
+          <strong>MEDNEX Engineering Core v2.6</strong>
+          <div style="font-size:12px; color:#94A3B8;" data-i18n="ai_guard">تنبيه: يلتزم المساعد بمعايير السلامة ولا يقترح إصلاحات غير آمنة لأجهزة دعم الحياة.</div>
+        </div>
+        <div class="level-pills">
+          <button class="lvl-btn active" onclick="setAiLevel('beginner', this)" data-i18n="lvl_beg">مبتدئ (طالب)</button>
+          <button class="lvl-btn" onclick="setAiLevel('intermediate', this)" data-i18n="lvl_mid">متوسط (عملي)</button>
+          <button class="lvl-btn" onclick="setAiLevel('advanced', this)" data-i18n="lvl_adv">متقدم (خبير)</button>
+        </div>
+      </div>
+      <div class="quick-prompts">
+        <button class="qp-btn" onclick="askQuick('اشرح مبدأ عمل جهاز التنفس الصناعي ICU Ventilator')">مبدأ عمل جهاز التنفس الصناعي</button>
+        <button class="qp-btn" onclick="askQuick('ما أسباب خطأ Occlusion في مضخة الحقن Infusion Pump؟')">عطل انسداد مضخة الحقن</button>
+        <button class="qp-btn" onclick="askQuick('اشرح دائرة تضخيم إشارة تخطيط القلب ECG ورفض الضوضاء CMRR')">دائرة تضخيم إشارة ECG</button>
+        <button class="qp-btn" onclick="askQuick('اقترح خطة تعلم لمدة 8 أسابيع لمهندس أجهزة طبية مبتدئ')">خطة تعلم للمبتدئين</button>
+      </div>
+      <div class="chat-log" id="chatLog"></div>
+      <div class="chat-input-row">
+        <input type="text" id="chatInput" placeholder="اكتب سؤالك الهندسي بالعربية أو الإنجليزية..." onkeydown="if(event.key==='Enter') sendChat()" />
+        <button class="btn btn-primary" onclick="sendChat()" data-i18n="send">إرسال</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. ENGINEER MARKETPLACE -->
+  <section id="view-engineers" class="view">
+    <div class="sec-head">
+      <div>
+        <h2 data-i18n="eng_title">سوق المهندسين الطبيين المستقلين</h2>
+        <p data-i18n="eng_sub">نظام تدرج مهني عادل يتيح للطلاب والخريجين بناء ملفاتهم، مع اشتراط الاعتماد للأجهزة عالية الخطورة</p>
+      </div>
+    </div>
+    <div class="filter-bar">
+      <input type="text" id="engSearch" placeholder="ابحث بالاسم، المدينة، أو التخصص (أشعة، عناية مركزة، مختبرات)..." oninput="renderEngineers()" />
+      <select id="engTierFilter" onchange="renderEngineers()">
+        <option value="all">جميع المستويات المهنية (5)</option>
+        <option value="Student">طالب هندسة طبية (Student)</option>
+        <option value="Trainee Engineer">مهندس متدرب (Trainee)</option>
+        <option value="Junior Engineer">مهندس مبتدئ (Junior)</option>
+        <option value="Professional Engineer">مهندس محترف (Professional)</option>
+        <option value="Senior Engineer">مهندس خبير (Senior)</option>
+      </select>
+    </div>
+    <div class="grid-3" id="engineersGrid"></div>
+  </section>
+
+  <!-- 5. MEDICAL EQUIPMENT MARKETPLACE -->
+  <section id="view-marketplace" class="view">
+    <div class="sec-head">
+      <div>
+        <h2 data-i18n="mkt_title">سوق الأجهزة الطبية وقطع الغيار</h2>
+        <p data-i18n="mkt_sub">أجهزة جديدة ومجددة، قطع غيار أصلية، ملحقات، وأدوات معايرة من موردين موثقين</p>
+      </div>
+    </div>
+    <div class="filter-bar">
+      <input type="text" id="mktSearch" placeholder="ابحث عن جهاز، حساس SpO2، بطارية، أو جهاز معايرة..." oninput="renderMarketplace()" />
+      <select id="mktCatFilter" onchange="renderMarketplace()">
+        <option value="all">جميع الفئات</option>
+        <option value="New Equipment">أجهزة طبية جديدة</option>
+        <option value="Used Equipment">أجهزة مجددة / مستعملة</option>
+        <option value="Spare Parts">قطع غيار</option>
+        <option value="Accessories">ملحقات ومستهلكات</option>
+        <option value="Maintenance Tools">أدوات صيانة ومعايرة</option>
+        <option value="Medical Software">برمجيات طبية</option>
+      </select>
+    </div>
+    <div class="grid-3" id="marketplaceGrid"></div>
+  </section>
+
+  <!-- 6. ACADEMY -->
+  <section id="view-academy" class="view">
+    <div class="sec-head">
+      <div>
+        <h2 data-i18n="acad_title">أكاديمية MEDNEX للتدريب الهندسي</h2>
+        <p data-i18n="acad_sub">دورات تفاعلية، اختبارات تقييمية، وشهادات إتمام معتمدة لتعزيز ملفك المهني</p>
+      </div>
+    </div>
+    <div class="grid-3" id="academyGrid"></div>
+  </section>
+
+  <!-- 7. ENGINEERING COMMUNITY -->
+  <section id="view-community" class="view">
+    <div class="sec-head">
+      <div>
+        <h2 data-i18n="comm_title">المجتمع الهندسي والنقاشات التقنية</h2>
+        <p data-i18n="comm_sub">شارك الخبرات الميدانية، اطرح استفسارات الأعطال، وتواصل مع زملاء المهنة</p>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:20px;">
+      <h4 style="margin-bottom:10px;">نشر استفسار أو مقال هندسي جديد</h4>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <input type="text" id="postTitle" placeholder="عنوان الموضوع (مثال: معايرة حساس الأكسجين في جهاز Dräger)" style="flex:2; min-width:220px; padding:10px; border:1px solid var(--border); border-radius:9px;" />
+        <select id="postCat" style="flex:1; min-width:150px; padding:10px; border:1px solid var(--border); border-radius:9px;">
+          <option value="استفسار أعطال">استفسار أعطال</option>
+          <option value="مقال تقني">مقال تقني</option>
+          <option value="فرص تدريب وعمل">فرص تدريب وعمل</option>
+        </select>
+        <button class="btn btn-primary" onclick="addCommunityPost()">نشر في المجتمع</button>
+      </div>
+    </div>
+    <div id="communityList" style="display:flex; flex-direction:column; gap:14px;"></div>
+  </section>
+
+  <!-- 8. COMPANIES & SUBSCRIPTIONS -->
+  <section id="view-companies" class="view">
+    <div class="sec-head">
+      <div>
+        <h2 data-i18n="comp_title">بوابة الشركات الطبية وباقات الاشتراك</h2>
+        <p data-i18n="comp_sub">متاجر موثقة للموردين، تحليلات إعلانية، والوصول المباشر لأفضل الكفاءات الهندسية</p>
+      </div>
+    </div>
+    <div class="grid-3" style="margin-bottom:28px;">
+      <div class="card">
+        <div>
+          <span class="tag">Basic</span>
+          <h3>الباقة الأساسية</h3>
+          <h2 style="margin:10px 0; color:var(--navy);">$49 <small style="font-size:13px; color:var(--muted);">/ شهرياً</small></h2>
+          <ul style="padding-inline-start:18px; color:var(--muted); font-size:14px;">
+            <li>إدراج حتى 15 منتجاً وقطعة غيار</li>
+            <li>ملف شركة موثق في الدليل</li>
+            <li>استقبال طلبات عروض الأسعار</li>
+          </ul>
+        </div>
+        <button class="btn btn-outline" style="color:var(--navy); border-color:var(--navy); margin-top:16px;" onclick="showToast('تم إرسال طلب تفعيل الباقة الأساسية')">اشترك الآن</button>
+      </div>
+      <div class="card" style="border:2px solid var(--turquoise);">
+        <div>
+          <span class="tag success">Professional – الأكثر طلباً</span>
+          <h3>الباقة الاحترافية</h3>
+          <h2 style="margin:10px 0; color:var(--navy);">$149 <small style="font-size:13px; color:var(--muted);">/ شهرياً</small></h2>
+          <ul style="padding-inline-start:18px; color:var(--muted); font-size:14px;">
+            <li>إدراج حتى 100 منتج مع أولوية ظهور</li>
+            <li>لوحة تحليلات الزيارات والطلبات</li>
+            <li>نشر 5 وظائف هندسية شهرياً</li>
+          </ul>
+        </div>
+        <button class="btn btn-primary" style="margin-top:16px;" onclick="showToast('تم اختيار الباقة الاحترافية')">ابدأ بالباقة الاحترافية</button>
+      </div>
+      <div class="card">
+        <div>
+          <span class="tag warn">Enterprise</span>
+          <h3>باقة المؤسسات والوكلاء</h3>
+          <h2 style="margin:10px 0; color:var(--navy);">$399 <small style="font-size:13px; color:var(--muted);">/ شهرياً</small></h2>
+          <ul style="padding-inline-start:18px; color:var(--muted); font-size:14px;">
+            <li>منتجات وإعلانات ممولة غير محدودة</li>
+            <li>وصول كامل لقاعدة المهندسين المستقلين</li>
+            <li>مدير حساب مخصص وتكامل API</li>
+          </ul>
+        </div>
+        <button class="btn btn-navy" style="margin-top:16px;" onclick="showToast('سيتواصل معك فريق حسابات المؤسسات')">تواصل للمؤسسات</button>
+      </div>
+    </div>
+    <h3 style="margin-bottom:14px; color:var(--navy);">الشركات والوكلاء المعتمدون على MEDNEX</h3>
+    <div class="grid-3" id="companiesGrid"></div>
+  </section>
+
+  <!-- 9. MULTI-ROLE DASHBOARD -->
+  <section id="view-dashboard" class="view">
+    <div class="sec-head">
+      <div>
+        <h2 id="dashTitle">لوحة تحكم المهندس الطبي</h2>
+        <p id="dashSub">إدارة الخدمات، الحجوزات، الشهادات، والتقدم المهني</p>
+      </div>
+    </div>
+    <div id="dashboardContent"></div>
+  </section>
+
+  <!-- 10. ABOUT MEDNEX -->
+  <section id="view-about" class="view">
+    <div class="card" style="padding:30px;">
+      <span class="tag">عن المنصة ومشروع التخرج</span>
+      <h2 style="color:var(--navy); margin-bottom:12px;">رؤية منصة MEDNEX للهندسة الطبية الحيوية</h2>
+      <p style="margin-bottom:14px;">
+        تُعد <strong>MEDNEX</strong> منظومة رقمية متكاملة مصممة لسد الفجوة بين التعليم الأكاديمي والممارسة الميدانية في مجال الهندسة الطبية الحيوية. تجمع المنصة بين موسوعة أجهزة طبية دقيقة، ومساعد ذكاء اصطناعي يراعي معايير السلامة الدولية (IEC 60601)، وسوق عمل مستقل يتيح للطلاب والمهندسين بناء مسارهم المهني تحت إشراف معتمد.
+      </p>
+      <div class="grid-3" style="margin-top:18px;">
+        <div class="detail-block">
+          <h4>سلامة المرضى أولاً</h4>
+          <p style="font-size:13.5px; color:var(--muted);">فصل صارم بين الصيانة الوقائية والتعليمية وبين إجراءات الصيانة الجذرية الخاصة بالوكيل المعتمد (OEM) للأجهزة عالية الخطورة.</p>
+        </div>
+        <div class="detail-block">
+          <h4>تمكين الخريجين والطلاب</h4>
+          <p style="font-size:13.5px; color:var(--muted);">نظام تدرج مهني من 5 مراحل يبدأ من الطالب دون اشتراط سنوات خبرة مسبقة للتسجيل والتعلم.</p>
+        </div>
+        <div class="detail-block">
+          <h4>نموذج اقتصادي مستدام</h4>
+          <p style="font-size:13.5px; color:var(--muted);">اشتراكات مرنة للشركات، عمولات قابلة للضبط على المعاملات، ودورات احترافية بشهادات قابلة للتحقق.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- EQUIPMENT DETAILS MODAL -->
+<div class="modal-backdrop" id="eqModal" onclick="if(event.target===this) closeModal()">
+  <div class="modal" id="eqModalBody"></div>
+</div>
+
+<!-- QUIZ MODAL -->
+<div class="modal-backdrop" id="quizModal" onclick="if(event.target===this) closeQuiz()">
+  <div class="modal" id="quizModalBody"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <strong style="color:#fff; font-size:18px;">MEDNEX</strong>
+      <p style="font-size:13px; margin-top:4px;">Connecting Medical Technology. Empowering Engineers.</p>
+    </div>
+    <div style="font-size:13px;">
+      <span>منصة الهندسة الطبية الحيوية المتكاملة | © 2026 MEDNEX Ecosystem</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  let currentLang = 'ar';
+  let currentRole = 'engineer';
+  let aiLevel = 'beginner';
+  let commissionRate = 8;
+  let completedCerts = ['أساسيات السلامة الكهربائية IEC 60601'];
+
+  const CATEGORIES = [
+    { id: 'imaging', ar: 'التصوير التشخيصي (MRI, CT, X-Ray, Ultrasound)', en: 'Diagnostic Imaging' },
+    { id: 'monitoring', ar: 'أنظمة مراقبة المرضى (Patient Monitoring)', en: 'Patient Monitoring Systems' },
+    { id: 'lab', ar: 'معدات المختبرات الطبية (Laboratory Equipment)', en: 'Laboratory Equipment' },
+    { id: 'lifesupport', ar: 'أجهزة دعم الحياة (Life Support)', en: 'Life Support Equipment' },
+    { id: 'surgical', ar: 'المعدات الجراحية (Surgical Equipment)', en: 'Surgical Equipment' },
+    { id: 'anesthesia', ar: 'أجهزة التخدير (Anesthesia Machines)', en: 'Anesthesia Machines' },
+    { id: 'ventilators', ar: 'أجهزة التنفس الصناعي (Ventilators)', en: 'Ventilators' },
+    { id: 'infusion', ar: 'مضخات الحقن الوريدي (Infusion Pumps)', en: 'Infusion Pumps' },
+    { id: 'ecgeeg', ar: 'أجهزة تخطيط القلب والدماغ (ECG & EEG)', en: 'ECG and EEG Devices' },
+    { id: 'sterilization', ar: 'معدات التعقيم المركزي (Sterilization)', en: 'Sterilization Equipment' },
+    { id: 'dental', ar: 'معدات طب الأسنان (Dental Equipment)', en: 'Dental Equipment' }
+  ];
+
+  const EQUIPMENT_DB = [
+    {
+      id: 'vent-icu',
+      cat: 'ventilators',
+      nameAr: 'جهاز التنفس الصناعي للعناية المركزة (ICU Ventilator)',
+      nameEn: 'ICU Mechanical Ventilator',
+      mfr: 'Dräger / Hamilton / Maquet',
+      defAr: 'جهاز دعم حياة متقدم يتولى تهوية الرئتين ميكانيكياً للمرضى غير القادرين على التنفس التلقائي الكافي.',
+      principleAr: 'توليد ضغط إيجابي (Positive Pressure Ventilation) لدفع خليط دقيق من الهواء والأكسجين المضغوط إلى رئتي المريض وفق أنماط حجمية (VCV) أو ضغطية (PCV).',
+      componentsAr: 'خلاط الهواء والأكسجين، صمامات التناسب (Proportional Valves)، حساس التدفق (Flow Sensor)، حساس الأكسجين، صمام الزفير (Expiratory Valve)، وبطارية طوارئ داخلية.',
+      specsAr: 'حجم المد (Tidal Volume): 20–2000 mL | نسبة الأكسجين FiO2: 21%–100% | ضغط PEEP: 0–50 cmH2O | بطارية احتياطية ≥ 60 دقيقة.',
+      faultsAr: '1. إنذار انخفاض ضغط مجرى الهواء (Low Airway Pressure) بسبب تسريب في دائرة المريض.
+2. خطأ معايرة حساس الأكسجين نتيجة انتهاء عمر الخلية الكهروكيميائية.
+3. فشل اختبار التسريب الذاتي (Leak Test) بسبب تلف صمام الزفير.',
+      eduCheckAr: 'فحص سلامة التوصيلات الخارجية، استبدال فلاتر البكتيريا، وإجراء معايرة التدفق والأكسجين قبل توصيل المريض.',
+      oemProcAr: 'تفكيك وحدة الخلاط الهوائي الداخلي أو معايرة صمامات التناسب تتطلب مهندساً معتمداً من الشركة المصنعة وأدوات قياس تدفق معتمدة (Fluke VT900).',
+      pmAr: 'فحص يومي للدائرة، استبدال خلية O2 كل 12 شهراً، وفحص وقائي شامل كل 6 أشهر مع اختبار السلامة الكهربائية.',
+      safetyAr: 'تحذير حرج: لا تقم أبداً بتجربة أي تعديل أو صيانة والجهاز متصل بمريض. يجب توفر حقيبة إنعاش يدوي (Ambu Bag) بجانب السرير دائماً.'
+    },
+    {
+      id: 'mri-15t',
+      cat: 'imaging',
+      nameAr: 'جهاز التصوير بالرنين المغناطيسي (MRI 1.5T / 3T)',
+      nameEn: 'Magnetic Resonance Imaging (MRI)',
+      mfr: 'Siemens Healthineers / GE Healthcare / Philips',
+      defAr: 'نظام تصوير تشخيصي غير مؤين يستخدم مجالاً مغناطيسياً فائق التوصيل وموجات تردد راديوي لإنتاج صور مقطعية عالية التباين للأنسجة الرخوة.',
+      principleAr: 'اصطفاف بروتونات الهيدروجين في الجسم مع المجال المغناطيسي الرئيسي (B0)، ثم إثارتها بنبضات RF واستقبال إشارة الاسترخاء (T1/T2) عبر ملفات الاستقبال.',
+      componentsAr: 'المغناطيس فائق التوصيل المبرد بالهيليوم السائل، ملفات التدرج (Gradient Coils)، ملفات التردد الراديوي (RF Coils)، قفص فاراداي، ونظام التبريد (Cryocooler).',
+      specsAr: 'شدة المجال: 1.5 إلى 3.0 تسلا | تجانس المجال < 0.5 ppm | تبريد: هيليوم سائل عند 4.2 كلفن.',
+      faultsAr: '1. ارتفاع درجة حرارة الهيليوم أو انخفاض مستواه نتيجة توقف الـ Cold Head.
+2. تشوه الصور (RF Artifacts) بسبب تلف عزل باب قفص فاراداي.
+3. توقف طاولة المريض بسبب حساس الموضع.',
+      eduCheckAr: 'مراقبة نسبة الهيليوم يومياً، فحص نظافة وإغلاق باب غرفة الفحص (RF Seal)، والتأكد من عمل نظام التكييف المبرد للـ Chiller.',
+      oemProcAr: 'أي تدخل في نظام التبريد المغناطيسي أو ملفات التدرج أو إجراءات Quench محصور حصرياً بمهندسي الوكيل المعتمد.',
+      pmAr: 'فحص نظام التبريد أسبوعياً، فحص جودة الصورة (SNR Phantom Test) شهرياً، وصيانة الـ Cold Head دورياً.',
+      safetyAr: 'تحذير قاتل: المجال المغناطيسي دائم العمل (Always ON). يُمنع منعاً باتاً إدخال أي أدوات معدنية أو أسطوانات أكسجين حديدية إلى غرفة المغناطيس.'
+    },
+    {
+      id: 'defib-biphasic',
+      cat: 'lifesupport',
+      nameAr: 'جهاز إزالة الرجفان القلبي ثنائي الطور (Biphasic Defibrillator)',
+      nameEn: 'Biphasic Defibrillator / Monitor',
+      mfr: 'Zoll / Philips / Mindray',
+      defAr: 'جهاز إنقاذ حياة يُطلق صدمة كهربائية مقننة لإعادة نظم القلب الطبيعي في حالات الرجفان البطيني والتسرع البطيني عديم النبض.',
+      principleAr: 'شحن مكثف عالي الجهد وتفريغه عبر جدار الصدر بنبضة ثنائية الطور (Biphasic) تعكس القطبية في منتصف النبضة لتقليل الطاقة المطلوبة وتقليل ضرر عضلة القلب.',
+      componentsAr: 'دائرة الشحن عالي الجهد، مكثف التفريغ، مرحل العزل (H-Bridge)، أقطاب الصدمة (Paddles/Pads)، ووحدة تخطيط القلب ECG.',
+      specsAr: 'نطاق الطاقة: 1 إلى 200 جول (ثنائي الطور) | زمن الشحن < 5 ثوانٍ لـ 200 جول | مزامنة Cardioversion.',
+      faultsAr: '1. فشل اختبار التفريغ اليومي (Test Load Fail) بسبب تلف كابل الأقطاب.
+2. ضعف البطارية وعدم احتفاظها بالشحن.
+3. عدم ظهور إشارة ECG عبر الأقطاب.',
+      eduCheckAr: 'إجراء اختبار التفريغ اليومي على حمل الاختبار (50 أوم)، فحص سلامة العزل في كابلات الصدمة، والتأكد من شحن البطارية.',
+      oemProcAr: 'فتح غلاف الجهاز الداخلي يُعرّض لجهود قاتلة تتجاوز 2000 فولت حتى بعد فصل الكهرباء؛ يتطلب فنيين معتمدين وتفريغ المكثف بأدوات معزولة.',
+      pmAr: 'اختبار يومي للطاقة، ومعايرة الطاقة الخارجة كل 6 أشهر باستخدام جهاز محلل مزيل الرجفان (Defibrillator Analyzer).',
+      safetyAr: 'تحذير صعق كهربائي عالي الخطورة: تأكد من ابتعاد الجميع عن سرير المريض قبل تفريغ الصدمة، ولا تفرّغ الصدمة في الهواء أبداً.'
+    },
+    {
+      id: 'monitor-icu',
+      cat: 'monitoring',
+      nameAr: 'جهاز مراقبة العلامات الحيوية للمريض (Patient Monitor)',
+      nameEn: 'Multiparameter Patient Monitor',
+      mfr: 'Mindray / Philips / GE',
+      defAr: 'جهاز مراقبة مستمر للمؤشرات الفسيولوجية الأساسية للمريض مع نظام إنذارات مرئية وصوتية.',
+      principleAr: 'استقبال الإشارات الحيوية (ECG, SpO2, NIBP, Temp, Resp) وتضخيمها وترشيحها رقمياً لعرض الموجات والقيم اللحظية.',
+      componentsAr: 'وحدة ECG المعزولة، وحدة قياس التأكسج SpO2، مضخة وصمامات قياس الضغط غير الباضع NIBP، الشاشة، والبطارية.',
+      specsAr: 'ECG 3/5/12 قناة | SpO2 دقة ±2% | NIBP أوتوماتيكي ويدوي | عزل المريض Type CF.',
+      faultsAr: '1. تداخل 50/60 Hz في موجة ECG بسبب جفاف الإلكترودات أو تلف الكابل.
+2. خطأ تسريب هواء في NIBP بسبب ثقب في الكفة أو الأنبوب.
+3. عدم قراءة SpO2 نتيجة تلف حساس الإصبع.',
+      eduCheckAr: 'استبدال كابلات المريض وتجربتها على جهاز محاكاة (Patient Simulator)، وفحص إحكام وصلات الهواء.',
+      oemProcAr: 'استبدال اللوحة الرئيسية أو لوحة العزل الطبي يتطلب فحص تيار التسريب الكهربائي بعد الإصلاح.',
+      pmAr: 'فحص دقة NIBP و SpO2 و ECG كل 6 أشهر مع اختبار تيار التسريب وفق IEC 60601-1.',
+      safetyAr: 'تحذير: تأكد من ضبط حدود الإنذارات بما يناسب حالة المريض وعدم كتم الصوت بشكل دائم.'
+    },
+    {
+      id: 'infusion-pump',
+      cat: 'infusion',
+      nameAr: 'مضخة الحقن الوريدي الذكية (Volumetric Infusion Pump)',
+      nameEn: 'Volumetric Infusion Pump',
+      mfr: 'B. Braun / Fresenius Kabi / Baxter',
+      defAr: 'جهاز طبي دقيق لضخ السوائل والأدوية الوريدية بمعدلات تدفق مبرمجة بدقة عالية.',
+      principleAr: 'استخدام آلية ضخ تمعجية خطية (Linear Peristaltic) تضغط على أنبوب الوريد بالتتابع لدفع السائل بحجم ثابت في كل دورة.',
+      componentsAr: 'محرك خطوي (Stepper Motor)، أصابع الضخ التمعجية، حساس فقاعات الهواء بالموجات فوق الصوتية، حساس ضغط الانسداد، ومشبك منع التدفق الحر.',
+      specsAr: 'معدل التدفق: 0.1 إلى 1200 mL/h | دقة التدفق ±5% | كشف فقاعات الهواء ≥ 50 µL.',
+      faultsAr: '1. إنذار انسداد (Occlusion) بسبب التواء الأنبوب أو انسداد القسطرة.
+2. إنذار هواء في الخط (Air-in-Line) بسبب اتساخ حساس الموجات فوق الصوتية.
+3. خطأ باب المضخة.',
+      eduCheckAr: 'تنظيف حساس الهواء وأصابع الضخ بكحول مخفف برفق، والتأكد من استخدام أنابيب وريدية متوافقة ومعتمدة من المصنّع.',
+      oemProcAr: 'معايرة حساس ضغط الانسداد ومحرك الخطوات تتطلب برمجية المصنّع وميزاناً تحليلياً دقيقاً.',
+      pmAr: 'اختبار دقة التدفق وضغط الانسداد والإنذارات كل 6 إلى 12 شهراً.',
+      safetyAr: 'تحذير: أي خطأ في معايرة التدفق قد يؤدي إلى جرعة دوائية زائدة أو ناقصة خطيرة.'
+    },
+    {
+      id: 'anesthesia-ws',
+      cat: 'anesthesia',
+      nameAr: 'محطة التخدير المتكاملة (Anesthesia Workstation)',
+      nameEn: 'Anesthesia Delivery System',
+      mfr: 'Dräger / GE Datex-Ohmeda',
+      defAr: 'منظومة متكاملة لتزويد المريض بمزيج دقيق من الغازات الطبية والأبخرة المخدرة مع التهوية الميكانيكية أثناء الجراحة.',
+      principleAr: 'خلط الأكسجين وأكسيد النيتروز والهواء عبر مقاييس تدفق، وتمرير الغاز الحامل عبر مبخر (Vaporizer) لإضافة تركيز محدد من المخدر المتطاير إلى دائرة التنفس المغلقة.',
+      componentsAr: 'منظمات الغاز، نظام الحماية من نقص الأكسجين (Hypoxic Guard)، المبخرات، ممتص ثاني أكسيد الكربون (CO2 Absorber)، ومنفاخ التهوية.',
+      specsAr: 'نظام منع نقص O2 يضمن تركيز ≥ 25% | نظام كسح الغازات العادمة (AGSS).',
+      faultsAr: '1. تسريب في دائرة التنفس أو وعاء الجير الصودي (Soda Lime).
+2. عدم دقة تركيز المخدر بسبب ميلان المبخر أو نقص المعايرة.
+3. إنذار انخفاض ضغط الأكسجين المركزي.',
+      eduCheckAr: 'فحص إحكام وعاء الجير الصودي، فحص توصيلات الغازات المركزية، وإجراء اختبار التسريب الآلي قبل كل عملية.',
+      oemProcAr: 'صيانة ومعايرة المبخرات وصمامات الخلط الداخلية تتم حصرياً في مراكز الوكيل المعتمدة.',
+      pmAr: 'فحص دوري كل 6 أشهر يشمل دقة تركيز المخدر، كفاءة نظام AGSS، وصمامات الأمان.',
+      safetyAr: 'تحذير حيوي: يجب التحقق من عمل نظام حماية نقص الأكسجين (Hypoxic Guard) قبل أي استخدام سريري.'
+    },
+    {
+      id: 'electrosurgical',
+      cat: 'surgical',
+      nameAr: 'جهاز الجراحة الكهربائية (Electrosurgical Unit - ESU)',
+      nameEn: 'Electrosurgical Unit (ESU)',
+      mfr: 'Valleylab (Medtronic) / Erbe',
+      defAr: 'جهاز يستخدم تيارات كهربائية عالية التردد (300 kHz – 3 MHz) لقطع الأنسجة وتخثير الدم أثناء العمليات الجراحية دون تحفيز الأعصاب والعضلات.',
+      principleAr: 'تركيز كثافة تيار عالي التردد عند طرف القطب الجراحي النشط لتوليد حرارة موضعية فورية تبخّر الخلايا (قطع) أو تجففها (تخثير).',
+      componentsAr: 'مولد الترددات الراديوية (RF Generator)، دائرة مراقبة لوح المريض (REM)، دواسة القدم، والأقطاب أحادية وثنائية القطب.',
+      specsAr: 'تردد التشغيل: ~400–500 kHz | قدرة القطع حتى 300 واط | نظام مراقبة جودة التلامس REM.',
+      faultsAr: '1. إنذار لوح المريض (Return Electrode Alarm) بسبب انفصال اللوح أو تلف الكابل.
+2. ضعف القطع نتيجة تراكم الأنسجة المتفحمة على القطب.',
+      eduCheckAr: 'فحص كابل القطب الراجع (Patient Return Plate) واختبار عمل دائرة الإنذار REM.',
+      oemProcAr: 'معايرة القدرة الخارجة عالية التردد وفحص تيار التسريب RF يتطلب جهاز محلل جراحة كهربائية (ESU Analyzer).',
+      pmAr: 'اختبار القدرة الخارجة وتيارات التسريب عالية التردد كل 6 أشهر.',
+      safetyAr: 'تحذير حروق جراحية: سوء تثبيت لوح المريض في الوضع أحادي القطب يسبب حروقاً عميقة للمريض؛ كما يُمنع استخدامه قرب مطهرات كحولية قابلة للاشتعال.'
+    },
+    {
+      id: 'autoclave',
+      cat: 'sterilization',
+      nameAr: 'جهاز التعقيم بالبخار المضغوط (Steam Autoclave Class B)',
+      nameEn: 'Steam Sterilizer (Autoclave)',
+      mfr: 'Tuttnauer / Getinge / Melag',
+      defAr: 'جهاز تعقيم حراري يقضي على جميع الكائنات الدقيقة والأبواغ باستخدام البخار المشبع تحت ضغط مرتفع.',
+      principleAr: 'تفريغ الهواء (Pre-vacuum) ثم حقن بخار مشبع عند درجة حرارة 121°C إلى 134°C وضغط 2.1 بار لفترة زمنية محددة.',
+      componentsAr: 'غرفة الضغط الفولاذية، مولد البخار، مضخة التفريغ، حساس الحرارة PT100، صمام الأمان الميكانيكي، وحشية الباب (Door Gasket).',
+      specsAr: 'حرارة التعقيم: 121°C / 134°C | اختبار Bowie-Dick واختبار التسريب الفراغي.',
+      faultsAr: '1. فشل اختبار التفريغ بسبب اتساخ أو تشقق جلدة الباب.
+2. عدم وصول الحرارة للدرجة المطلوبة بسبب تكلس سخانات مولد البخار.',
+      eduCheckAr: 'تنظيف جلدة الباب والفلتر الداخلي يومياً، واستخدام ماء مقطر حصراً لتجنب التكلس.',
+      oemProcAr: 'فحص صمامات الأمان وغرفة الضغط العالي يخضع لمعايير أوعية الضغط المعتمدة.',
+      pmAr: 'اختبار Bowie-Dick يومياً، واستبدال جلدة الباب والفلاتر البكتيرية دورياً.',
+      safetyAr: 'تحذير ضغط وحرارة: لا تحاول فتح الباب يدوياً قبل هبوط عداد الضغط الداخلي إلى الصفر تماماً.'
+    },
+    {
+      id: 'hematology',
+      cat: 'lab',
+      nameAr: 'جهاز تحليل صورة الدم الكاملة (Hematology Analyzer)',
+      nameEn: 'Automated Hematology Analyzer',
+      mfr: 'Sysmex / Mindray / Beckman Coulter',
+      defAr: 'جهاز مخبري آلي لعدّ وتصنيف خلايا الدم الحمراء والبيضاء والصفائح الدموية وقياس الهيموغلوبين.',
+      principleAr: 'مبدأ المعاوقة الكهربائية (Coulter Principle) حيث يُحدث مرور كل خلية عبر فتحة دقيقة نبضة كهربائية يتناسب ارتفاعها مع حجم الخلية، بالإضافة إلى القياس الضوئي للهيموغلوبين.',
+      componentsAr: 'حجرة العد، فتحة القياس الدقيقة (Aperture)، مضخات الشفط والحقن، صمامات السوائل، ومصدر الضوء الضوئي.',
+      specsAr: 'إنتاجية: 60–100 عينة/ساعة | حجم العينة: 20 ميكرولتر | 3-Part أو 5-Part Differential.',
+      faultsAr: '1. انسداد فتحة العد (Aperture Clog) بسبب تخثر العينة.
+2. ارتفاع قراءة الخلفية (Background Error) بسبب تلوث المحلول المخفف.',
+      eduCheckAr: 'تشغيل دورة التنظيف الأوتوماتيكية (Auto-Clean) ومراجعة صلاحية المحاليل (Diluent / Lyse).',
+      oemProcAr: 'استبدال فتحة القياس الياقوتية أو معايرة كسب تضخيم النبضات يتطلب مهندساً مختصاً.',
+      pmAr: 'تنظيف أسبوعي بمحلول الإنزيمات ومعايرة دورية باستخدام عينات تحكم قياسية (QC Controls).',
+      safetyAr: 'تحذير خطر بيولوجي (Biohazard): ارتدِ القفازات والنظارات الواقية دائماً عند التعامل مع أنابيب الدم والمخلفات السائلة.'
+    },
+    {
+      id: 'ecg-12',
+      cat: 'ecgeeg',
+      nameAr: 'جهاز تخطيط القلب الكهربائي (12-Lead ECG Machine)',
+      nameEn: '12-Lead Electrocardiograph',
+      mfr: 'Schiller / Nihon Kohden / GE',
+      defAr: 'جهاز يسجل النشاط الكهربائي لعضلة القلب من 12 اتجاهاً مختلفاً عبر أقطاب سطحية على الجلد.',
+      principleAr: 'مضخمات تفاضلية عالية الممانعة (Instrumentation Amplifiers) مع نسبة رفض إشارة مشتركة عالية (CMRR > 100 dB) ومرشحات تمرير النطاق (0.05–150 Hz).',
+      componentsAr: 'كابل المريض (10 أطراف)، دائرة الحماية من صدمة مزيل الرجفان، مضخمات الإشارة، محول ADC، والطابعة الحرارية.',
+      specsAr: 'نطاق التردد: 0.05–150 Hz | CMRR > 100 dB | عزل المريض Type CF.',
+      faultsAr: '1. انحراف خط الأساس (Baseline Wander) بسبب حركة المريض أو سوء تنظيف الجلد.
+2. بهتان الطباعة بسبب اتساخ رأس الطابعة الحرارية.',
+      eduCheckAr: 'تنظيف رأس الطابعة الحرارية بالكحول، وفحص استمرارية أسلاك الأقطاب العشرة.',
+      oemProcAr: 'فحص مقاومات الحماية ضد تفريغ مزيل الرجفان في مدخل كابل المريض.',
+      pmAr: 'اختبار جودة الإشارة باستخدام محاكي ECG ومعايرة سرعة الورق (25/50 mm/s) سنوياً.',
+      safetyAr: 'تحذير: تأكد من سلامة التأريض وعزل المريض خاصة عند استخدامه داخل غرف العمليات أو العناية المركزة.'
+    },
+    {
+      id: 'dental-unit',
+      cat: 'dental',
+      nameAr: 'وحدة كرسي الأسنان المتكاملة (Dental Chair Unit)',
+      nameEn: 'Dental Treatment Unit',
+      mfr: 'A-dec / Sirona / Planmeca',
+      defAr: 'محطة عمل متكاملة لطب الأسنان تجمع بين كرسي المريض الهيدروليكي/الكهربائي، نظام الهواء المضغوط والماء، قبضات الحفر، وإضاءة الفحص.',
+      principleAr: 'تنظيم ضغط الهواء النظيف (2.2–2.8 بار) لتشغيل التوربينات الهوائية مع نظام شفط جراحي ودارات تحكم منخفضة الجهد لحركة الكرسي.',
+      componentsAr: 'ضاغط الهواء الخالي من الزيت، صمامات التحكم بالهواء والماء، نظام الشفط، محركات حركة الكرسي، ومصباح LED.',
+      specsAr: 'ضغط التشغيل: 2.5 بار | جهد التحكم: 24V AC/DC | حمولة الكرسي حتى 180 كجم.',
+      faultsAr: '1. ضعف دوران قبضة التوربين بسبب انخفاض ضغط الهواء أو تلف رولمان القبضة.
+2. انسداد فلاتر الشفط.',
+      eduCheckAr: 'تنظيف مصفاة الشفط يومياً، وتفريغ الماء المتكثف من خزان ضاغط الهواء أسبوعياً.',
+      oemProcAr: 'استبدال صمامات كتلة التحكم الرئيسية أو محركات الرفع الهيدروليكية.',
+      pmAr: 'تزييت القبضات يومياً، تعقيم خطوط المياه، وفحص ضغط الهواء كل 6 أشهر.',
+      safetyAr: 'تحذير: افصل الكهرباء والهواء المضغوط قبل فك أي وصلة داخل وحدة التحكم.'
+    }
+  ];
+
+  const ENGINEERS_DB = [
+    {
+      name: 'م. طارق المنصوري',
+      tier: 'Senior Engineer',
+      tierAr: 'مهندس خبير (Senior)',
+      city: 'طرابلس',
+      spec: 'أجهزة العناية المركزة والتنفس الصناعي والتخدير',
+      edu: 'بكالوريوس هندسة طبية حيوية + شهادة معايرة ICU المعتمدة',
+      skills: ['Ventilators', 'Anesthesia', 'IEC 60601', 'Fluke VT900'],
+      rate: '$45 / ساعة',
+      rating: '4.9 (34 تقييم)',
+      certifiedHighRisk: true
+    },
+    {
+      name: 'م. سارة الفيتوري',
+      tier: 'Professional Engineer',
+      tierAr: 'مهندس محترف (Professional)',
+      city: 'بنغازي',
+      spec: 'أجهزة التصوير الطبي والأشعة السينية والموجات فوق الصوتية',
+      edu: 'بكالوريوس هندسة طبية – تخصص أنظمة التصوير التشخيصي',
+      skills: ['Ultrasound', 'X-Ray QA', 'PACS/DICOM', 'Preventive Maintenance'],
+      rate: '$35 / ساعة',
+      rating: '4.8 (21 تقييم)',
+      certifiedHighRisk: true
+    },
+    {
+      name: 'م. أحمد الكيلاني',
+      tier: 'Junior Engineer',
+      tierAr: 'مهندس مبتدئ (Junior)',
+      city: 'مصراتة',
+      spec: 'أجهزة مراقبة المرضى ومضخات الحقن وتخطيط القلب',
+      edu: 'بكالوريوس هندسة طبية – حديث التخرج (خريج أكاديمية MEDNEX)',
+      skills: ['Patient Monitors', 'ECG', 'Infusion Pumps', 'Inventory Audit'],
+      rate: '$18 / ساعة',
+      rating: '4.7 (11 تقييم)',
+      certifiedHighRisk: false
+    },
+    {
+      name: 'المعتصم بالله (طالب)',
+      tier: 'Student',
+      tierAr: 'طالب هندسة طبية (Student)',
+      city: 'بنغازي',
+      spec: 'جرد الأجهزة الطبية، الصيانة الوقائية الأساسية، وتوثيق الأعطال',
+      edu: 'طالب سنة نهائية – قسم الهندسة الطبية الحيوية',
+      skills: ['Medical Electronics', 'Safety Testing', 'Technical Documentation'],
+      rate: '$10 / ساعة (إشراف ميداني)',
+      rating: '5.0 (6 تقييمات)',
+      certifiedHighRisk: false
+    }
+  ];
+
+  const MARKETPLACE_DB = [
+    {
+      title: 'جهاز مراقبة مريض 12 بوصة (5-Parameter Patient Monitor)',
+      cat: 'New Equipment',
+      catAr: 'جهاز جديد',
+      mfr: 'Mindray',
+      supplier: 'شركة الأفق للتقنيات الطبية',
+      city: 'طرابلس',
+      price: '$1,850',
+      warranty: 'ضمان الوكيل سنتان',
+      specs: 'ECG, SpO2, NIBP, Resp, Temp + بطارية ليثيوم 4 ساعات'
+    },
+    {
+      title: 'جهاز تحليل السلامة الكهربائية (Electrical Safety Analyzer)',
+      cat: 'Maintenance Tools',
+      catAr: 'أدوات صيانة ومعايرة',
+      mfr: 'Fluke Biomedical',
+      supplier: 'مجموعة المعايرة الهندسية',
+      city: 'بنغازي',
+      price: '$3,400',
+      warranty: 'شهادة معايرة دولية + ضمان سنة',
+      specs: 'اختبار تيار التسريب ومقاومة التأريض وفق معيار IEC 60601-1'
+    },
+    {
+      title: 'حساس أكسجين أصلي لأجهزة التنفس الصناعي (O2 Cell Sensor)',
+      cat: 'Spare Parts',
+      catAr: 'قطع غيار',
+      mfr: 'City Technology / Dräger',
+      supplier: 'مؤسسة الرعاية المتقدمة',
+      city: 'مصراتة',
+      price: '$145',
+      warranty: 'ضمان 12 شهراً',
+      specs: 'خرج 9–13 mV في الهواء، استجابة < 12 ثانية'
+    },
+    {
+      title: 'كابل تخطيط قلب 10 أطراف مع حماية مزيل الرجفان',
+      cat: 'Accessories',
+      catAr: 'ملحقات طبية',
+      mfr: 'Schiller Compatible',
+      supplier: 'شركة النور للتجهيزات الطبية',
+      city: 'طرابلس',
+      price: '$65',
+      warranty: 'ضمان 6 أشهر',
+      specs: 'مقاومة حماية 10kΩ مدمجة لكل طرف، موصل 15-Pin'
+    }
+  ];
+
+  const ACADEMY_DB = [
+    {
+      id: 'c1',
+      title: 'أساسيات السلامة الكهربائية للأجهزة الطبية (IEC 60601)',
+      level: 'مبتدئ – مجاني',
+      instructor: 'م. طارق المنصوري',
+      duration: '4 ساعات • 8 دروس',
+      question: 'ما هو التصنيف الأعلى أماناً للأجزاء الملامسة لقلب المريض مباشرة في معيار IEC 60601؟',
+      options: ['Type B', 'Type BF', 'Type CF'],
+      correct: 2
+    },
+    {
+      id: 'c2',
+      title: 'تشخيص وصيانة مضخات الحقن الوريدي ومراقبة المرضى',
+      level: 'متوسط – احترافي',
+      instructor: 'م. سارة الفيتوري',
+      duration: '7 ساعات • 14 درساً',
+      question: 'ما هي التقنية المستخدمة في معظم مضخات الحقن الوريدي لاكتشاف فقاعات الهواء داخل الأنبوب؟',
+      options: ['الموجات فوق الصوتية (Ultrasonic)', 'الأشعة السينية', 'قياس الحرارة'],
+      correct: 0
+    },
+    {
+      id: 'c3',
+      title: 'هندسة أجهزة التنفس الصناعي في العناية المركزة (ICU Ventilators)',
+      level: 'متقدم – معتمد',
+      instructor: 'م. طارق المنصوري',
+      duration: '12 ساعة • 20 درساً',
+      question: 'ما وظيفة صمام PEEP في دائرة التنفس الصناعي؟',
+      options: ['الحفاظ على ضغط إيجابي في نهاية الزفير لمنع انخماص الحويصلات', 'تبريد الهواء الداخل', 'شحن البطارية الداخلية'],
+      correct: 0
+    }
+  ];
+
+  let COMMUNITY_POSTS = [
+    {
+      author: 'م. طارق المنصوري (Senior)',
+      cat: 'مقال تقني',
+      title: 'كيف تميز بين تسريب الدائرة التنفسية وتلف حساس التدفق في أجهزة التنفس؟',
+      body: 'عند ظهور إنذار Low Minute Volume، ابدأ دائماً بفحص إحكام وصلات المرطب (Humidifier) وصمام الزفير قبل استبدال حساس التدفق.',
+      replies: 9
+    },
+    {
+      author: 'أحمد سالم (طالب هندسة طبية)',
+      cat: 'استفسار أعطال',
+      title: 'استفسار حول اختيار دائرة ترشيح الضوضاء 50Hz لمشروع جهاز تخطيط قلب ECG',
+      body: 'هل الأفضل استخدام مرشح Notch Filter رقمي أم دائرة Right Leg Drive لتقليل تداخل الشبكة الكهربائية؟',
+      replies: 5
+    }
+  ];
+
+  const COMPANIES_DB = [
+    { name: 'شركة الأفق للتقنيات الطبية', plan: 'Enterprise', city: 'طرابلس', products: 64, spec: 'تجهيز المستشفيات وأجهزة العناية المركزة' },
+    { name: 'مجموعة المعايرة الهندسية', plan: 'Professional', city: 'بنغازي', products: 28, spec: 'أدوات الفحص والمعايرة وضبط الجودة' },
+    { name: 'مؤسسة الرعاية المتقدمة', plan: 'Basic', city: 'مصراتة', products: 14, spec: 'قطع الغيار والمستهلكات الطبية' }
+  ];
+
+  function init() {
+    const catSelect = document.getElementById('eqCatFilter');
+    CATEGORIES.forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c.id;
+      opt.textContent = c.ar;
+      catSelect.appendChild(opt);
+    });
+    renderEquipment();
+    renderEngineers();
+    renderMarketplace();
+    renderAcademy();
+    renderCommunity();
+    renderCompanies();
+    renderDashboard();
+    addChatMessage('ai', 'مرحباً بك في مساعد MEDNEX AI للهندسة الطبية! اختر مستوى خبرتك من الأعلى (مبتدئ / متوسط / متقدم) واسألني عن أي جهاز طبي، دائرة إلكترونية، أو كود عطل.');
+  }
+
+  function switchView(viewId) {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.getElementById('view-' + viewId).classList.add('active');
+    document.querySelectorAll('.nav-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.view === viewId);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function toggleLang() {
+    currentLang = currentLang === 'ar' ? 'en' : 'ar';
+    document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+    document.documentElement.lang = currentLang;
+    document.getElementById('langBtn').textContent = currentLang === 'ar' ? 'English EN' : 'العربية AR';
+    const dict = {
+      ar: {
+        tagline: 'ربط التكنولوجيا الطبية. تمكين المهندسين.',
+        nav_home: 'الرئيسية', nav_eq: 'قاعدة الأجهزة الطبية', nav_ai: 'مساعد MEDNEX AI',
+        nav_eng: 'سوق المهندسين', nav_mkt: 'سوق الأجهزة', nav_acad: 'الأكاديمية والدورات',
+        nav_comm: 'المجتمع الهندسي', nav_comp: 'الشركات والاشتراكات', nav_dash: 'لوحة التحكم', nav_about: 'حول MEDNEX',
+        hero_badge: 'المنظومة المتكاملة للهندسة الطبية والتكنولوجيا الصحية',
+        hero_title: 'معرفتك. مسارك المهني. منظومتك للتكنولوجيا الطبية.',
+        hero_sub: 'استكشف قاعدة بيانات الأجهزة الطبية، تعلّم عبر المساعد الهندسي الذكي، تواصل مع نخبة المهندسين والشركات، وابنِ مستقبلك المهني في الهندسة الطبية الحيوية.',
+        btn_explore: 'استكشاف الأجهزة الطبية', btn_ask_ai: 'اسأل MEDNEX AI',
+        btn_find_eng: 'ابحث عن مهندس', btn_join: 'لوحة التحكم والانضمام'
+      },
+      en: {
+        tagline: 'Connecting Medical Technology. Empowering Engineers.',
+        nav_home: 'Home', nav_eq: 'Equipment Database', nav_ai: 'MEDNEX AI',
+        nav_eng: 'Engineer Marketplace', nav_mkt: 'Equipment Market', nav_acad: 'Academy & Courses',
+        nav_comm: 'Community', nav_comp: 'Companies', nav_dash: 'Dashboard', nav_about: 'About MEDNEX',
+        hero_badge: 'All-in-One Biomedical Engineering & Healthcare Tech Ecosystem',
+        hero_title: 'Your Knowledge. Your Career. Your Medical Technology Ecosystem.',
+        hero_sub: 'Explore medical equipment, learn from intelligent AI, connect with professionals, and build your future in biomedical engineering.',
+        btn_explore: 'Explore Equipment', btn_ask_ai: 'Ask MEDNEX AI',
+        btn_find_eng: 'Find an Engineer', btn_join: 'Join & Dashboard'
+      }
+    };
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.dataset.i18n;
+      if (dict[currentLang][key]) el.textContent = dict[currentLang][key];
+    });
+    renderEquipment();
+  }
+
+  function renderEquipment() {
+    const q = (document.getElementById('eqSearch')?.value || '').toLowerCase();
+    const cat = document.getElementById('eqCatFilter')?.value || 'all';
+    const filtered = EQUIPMENT_DB.filter(item => {
+      const matchCat = cat === 'all' || item.cat === cat;
+      const matchQ = item.nameAr.toLowerCase().includes(q) || item.nameEn.toLowerCase().includes(q) || item.defAr.toLowerCase().includes(q);
+      return matchCat && matchQ;
+    });
+
+    const cardHtml = item => {
+      const catObj = CATEGORIES.find(c => c.id === item.cat);
+      return `
+        <div class="card">
+          <div>
+            <span class="tag">${currentLang === 'ar' ? catObj.ar.split('(')[0] : catObj.en}</span>
+            <h3 style="font-size:17px; color:var(--navy); margin-bottom:6px;">${currentLang === 'ar' ? item.nameAr : item.nameEn}</h3>
+            <p style="font-size:13.5px; color:var(--muted); margin-bottom:10px;">${item.defAr}</p>
+            <div style="font-size:12px; color:#0369A1; font-weight:600;">الشركات المصنعة: ${item.mfr}</div>
+          </div>
+          <button class="btn btn-navy" style="margin-top:14px; justify-content:center;" onclick="openEqModal('${item.id}')">
+            ${currentLang === 'ar' ? 'فتح الملف الهندسي الكامل' : 'Open Technical Sheet'}
+          </button>
+        </div>
+      `;
+    };
+
+    document.getElementById('equipmentGrid').innerHTML = filtered.map(cardHtml).join('') || '<p>لا توجد نتائج مطابقة.</p>';
+    document.getElementById('homeEqGrid').innerHTML = EQUIPMENT_DB.slice(0, 3).map(cardHtml).join('');
+  }
+
+  function openEqModal(id) {
+    const eq = EQUIPMENT_DB.find(e => e.id === id);
+    if (!eq) return;
+    document.getElementById('eqModalBody').innerHTML = `
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <span class="tag">${eq.mfr}</span>
+      <h2 style="color:var(--navy); margin-bottom:8px;">${eq.nameAr}</h2>
+      <p style="color:var(--muted);">${eq.defAr}</p>
+
+      <div class="safety-box">
+        <strong>⚠️ تحذير السلامة والمعايير الدولية:</strong>
+        <p style="margin-top:4px; font-size:14px;">${eq.safetyAr}</p>
+      </div>
+
+      <div class="detail-block"><h4>1. مبدأ العمل الفيزيائي والهندسي</h4><p style="font-size:14px;">${eq.principleAr}</p></div>
+      <div class="detail-block"><h4>2. المكونات الرئيسية للنظام</h4><p style="font-size:14px;">${eq.componentsAr}</p></div>
+      <div class="detail-block"><h4>3. المواصفات التقنية القياسية</h4><p style="font-size:14px;">${eq.specsAr}</p></div>
+      <div class="detail-block"><h4>4. الأعطال الشائعة وأسبابها المحتملة</h4><p style="font-size:14px; white-space:pre-line;">${eq.faultsAr}</p></div>
+      <div class="detail-block" style="border-right:4px solid var(--success);">
+        <h4>5. الفحص الأولي والتعليمي (مسموح للمهندس الميداني)</h4>
+        <p style="font-size:14px;">${eq.eduCheckAr}</p>
+      </div>
+      <div class="detail-block" style="border-right:4px solid var(--warning);">
+        <h4>6. إجراءات الصيانة الخاصة بالوكيل المعتمد (OEM Only)</h4>
+        <p style="font-size:14px;">${eq.oemProcAr}</p>
+      </div>
+      <div class="detail-block"><h4>7. جدول الصيانة الوقائية (Preventive Maintenance)</h4><p style="font-size:14px;">${eq.pmAr}</p></div>
+    `;
+    document.getElementById('eqModal').classList.add('open');
+  }
+  function closeModal() { document.getElementById('eqModal').classList.remove('open'); }
+
+  // AI Assistant
+  function setAiLevel(lvl, btn) {
+    aiLevel = lvl;
+    document.querySelectorAll('.lvl-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const names = { beginner: 'المبتدئ (مبسط للطلاب)', intermediate: 'المتوسط (عملي ميداني)', advanced: 'المتقدم (تحليل هندسي عميق)' };
+    addChatMessage('ai', `تم ضبط مستوى الشرح الهندسي إلى: ${names[lvl]}.`);
+  }
+
+  function addChatMessage(sender, text) {
+    const log = document.getElementById('chatLog');
+    const div = document.createElement('div');
+    div.className = 'msg ' + sender;
+    div.textContent = text;
+    log.appendChild(div);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function askQuick(q) {
+    document.getElementById('chatInput').value = q;
+    sendChat();
+  }
+
+  function sendChat() {
+    const input = document.getElementById('chatInput');
+    const q = input.value.trim();
+    if (!q) return;
+    addChatMessage('user', q);
+    input.value = '';
+
+    const prefix = aiLevel === 'beginner'
+      ? '[شرح مبسط للمبتدئين]: '
+      : aiLevel === 'intermediate'
+      ? '[تحليل عملي للمهندس الميداني]: '
+      : '[تحليل هندسي متقدم + معايير القياس]: ';
+
+    let reply = '';
+    if (q.includes('تنفس') || q.toLowerCase().includes('ventilator')) {
+      reply = prefix + 'يعمل جهاز التنفس الصناعي على توليد ضغط إيجابي لدفع خليط الهواء والأكسجين المضغوط إلى رئتي المريض عبر صمامات تناسبية (Proportional Valves) وحساسات تدفق دقيقة.
+
+⚠️ تنبيه سلامة: لا تقم بأي اختبار أو معايرة والجهاز متصل بمريض، وتأكد من اجتياز اختبار التسريب (Leak Test) قبل الاستخدام.';
+    } else if (q.includes('حقن') || q.toLowerCase().includes('infusion') || q.includes('Occlusion')) {
+      reply = prefix + 'خطأ Occlusion (انسداد) في مضخة الحقن ينتج غالباً عن التواء أنبوب الوريد، إغلاق المشبك اليدوي، أو ارتفاع مقاومة القسطرة. تحقق من مسار الأنبوب أولاً ونظّف حساس الضغط الخارجي برفق.
+
+⚠️ المعايرة الداخلية لحساس الضغط تتطلب ميزاناً تحليلياً وأدوات الوكيل المعتمد.';
+    } else if (q.includes('ECG') || q.includes('قلب')) {
+      reply = prefix + 'تتراوح إشارة تخطيط القلب ECG بين 0.5 و 5 mV فقط، لذا نستخدم مضخمات تفاضلية (Instrumentation Amplifier) ذات نسبة رفض إشارة مشتركة CMRR > 100 dB مع دائرة Right Leg Drive لإلغاء ضوضاء التردد الكهربائي 50/60 Hz وحماية المريض بعزل Type CF.';
+    } else if (q.includes('خطة') || q.toLowerCase().includes('plan')) {
+      reply = prefix + 'خطة تعلم 8 أسابيع المقترحة:
+• الأسبوع 1-2: معايير السلامة الكهربائية IEC 60601 وقياس تيار التسريب.
+• الأسبوع 3-4: أجهزة مراقبة المرضى ECG/SpO2/NIBP.
+• الأسبوع 5-6: مضخات الحقن وأجهزة التعقيم.
+• الأسبوع 7-8: أساسيات أجهزة دعم الحياة (التنفس الصناعي ومزيل الرجفان) تحت إشراف مهندس خبير.';
+    } else {
+      reply = prefix + 'تم تحليل سؤالك الهندسي: يوصى بمراجعة دليل الخدمة الخاص بالموديل المحدد والتحقق من سلامة مصدر الطاقة والتأريض (IEC 60601) قبل أي فحص داخلي. إذا كان الجهاز من فئة دعم الحياة (Life Support)، يجب العمل تحت إشراف مهندس معتمد.';
+    }
+    setTimeout(() => addChatMessage('ai', reply), 300);
+  }
+
+  // Engineers
+  function renderEngineers() {
+    const q = (document.getElementById('engSearch')?.value || '').toLowerCase();
+    const tier = document.getElementById('engTierFilter')?.value || 'all';
+    const list = ENGINEERS_DB.filter(e => {
+      const mTier = tier === 'all' || e.tier === tier;
+      const mQ = e.name.toLowerCase().includes(q) || e.city.toLowerCase().includes(q) || e.spec.toLowerCase().includes(q);
+      return mTier && mQ;
+    });
+    const html = e => `
+      <div class="card">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+            <span class="tag">${e.tierAr}</span>
+            ${e.certifiedHighRisk ? '<span class="tag success">معتمد للأجهزة الحرجة</span>' : '<span class="tag warn">صيانة أساسية / إشراف</span>'}
+          </div>
+          <h3 style="color:var(--navy); margin-top:4px;">${e.name}</h3>
+          <div style="font-size:13px; color:var(--muted); margin-bottom:8px;">📍 ${e.city} • ⭐ ${e.rating}</div>
+          <p style="font-size:13.5px; margin-bottom:8px;"><strong>التخصص:</strong> ${e.spec}</p>
+          <p style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">${e.edu}</p>
+          <div style="display:flex; gap:5px; flex-wrap:wrap; margin-bottom:10px;">
+            ${e.skills.map(s => `<span style="background:#F1F5F9; padding:2px 8px; border-radius:6px; font-size:11.5px;">${s}</span>`).join('')}
+          </div>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border); padding-top:10px;">
+          <strong style="color:var(--navy);">${e.rate}</strong>
+          <button class="btn btn-primary" style="padding:7px 14px;" onclick="showToast('تم إرسال طلب حجز خدمة إلى ${e.name}')">طلب خدمة</button>
+        </div>
+      </div>
+    `;
+    document.getElementById('engineersGrid').innerHTML = list.map(html).join('');
+    document.getElementById('homeEngGrid').innerHTML = ENGINEERS_DB.slice(0, 3).map(html).join('');
+  }
+
+  // Marketplace
+  function renderMarketplace() {
+    const q = (document.getElementById('mktSearch')?.value || '').toLowerCase();
+    const cat = document.getElementById('mktCatFilter')?.value || 'all';
+    const list = MARKETPLACE_DB.filter(m => {
+      const mCat = cat === 'all' || m.cat === cat;
+      const mQ = m.title.toLowerCase().includes(q) || m.specs.toLowerCase().includes(q) || m.supplier.toLowerCase().includes(q);
+      return mCat && mQ;
+    });
+    document.getElementById('marketplaceGrid').innerHTML = list.map(m => `
+      <div class="card">
+        <div>
+          <span class="tag">${m.catAr}</span>
+          <h3 style="font-size:16.5px; color:var(--navy); margin-bottom:6px;">${m.title}</h3>
+          <p style="font-size:13px; color:var(--muted); margin-bottom:8px;">${m.specs}</p>
+          <div style="font-size:12.5px;">🏢 <strong>المورد:</strong> ${m.supplier} (${m.city})</div>
+          <div style="font-size:12.5px; color:var(--success); margin-top:4px;">🛡️ ${m.warranty}</div>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border); padding-top:12px; margin-top:12px;">
+          <strong style="font-size:18px; color:var(--navy);">${m.price}</strong>
+          <button class="btn btn-navy" style="padding:7px 14px;" onclick="showToast('تم إرسال طلب عرض سعر للمورد ${m.supplier}')">طلب شراء / عرض سعر</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // Academy & Quiz
+  function renderAcademy() {
+    document.getElementById('academyGrid').innerHTML = ACADEMY_DB.map(c => `
+      <div class="card">
+        <div>
+          <span class="tag">${c.level}</span>
+          <h3 style="font-size:17px; color:var(--navy); margin-bottom:6px;">${c.title}</h3>
+          <p style="font-size:13px; color:var(--muted);">👨‍🏫 ${c.instructor} • ⏱️ ${c.duration}</p>
+        </div>
+        <button class="btn btn-primary" style="margin-top:16px; justify-content:center;" onclick="openQuiz('${c.id}')">بدء الدرس والاختبار لنيل الشهادة</button>
+      </div>
+    `).join('');
+  }
+
+  function openQuiz(id) {
+    const c = ACADEMY_DB.find(x => x.id === id);
+    document.getElementById('quizModalBody').innerHTML = `
+      <button class="modal-close" onclick="closeQuiz()">✕</button>
+      <span class="tag">اختبار نيل الشهادة المعتمدة</span>
+      <h3 style="color:var(--navy); margin-bottom:10px;">${c.title}</h3>
+      <p style="font-weight:700; margin-bottom:12px;">السؤال التقييمي: ${c.question}</p>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        ${c.options.map((opt, idx) => `
+          <button class="btn btn-outline" style="color:var(--navy); border-color:var(--border); justify-content:flex-start;" onclick="submitQuiz('${c.id}', ${idx})">${opt}</button>
+        `).join('')}
+      </div>
+    `;
+    document.getElementById('quizModal').classList.add('open');
+  }
+  function closeQuiz() { document.getElementById('quizModal').classList.remove('open'); }
+
+  function submitQuiz(id, ans) {
+    const c = ACADEMY_DB.find(x => x.id === id);
+    if (ans === c.correct) {
+      if (!completedCerts.includes(c.title)) completedCerts.push(c.title);
+      closeQuiz();
+      renderDashboard();
+      showToast('🎉 إجابة صحيحة! تمت إضافة شهادة الدورة إلى لوحة تحكمك.');
+    } else {
+      showToast('إجابة غير صحيحة، حاول مرة أخرى لمراجعة المفهوم.');
+    }
+  }
+
+  // Community
+  function renderCommunity() {
+    document.getElementById('communityList').innerHTML = COMMUNITY_POSTS.map(p => `
+      <div class="card">
+        <div>
+          <span class="tag">${p.cat}</span>
+          <h3 style="font-size:17px; color:var(--navy); margin-bottom:6px;">${p.title}</h3>
+          <p style="font-size:14px; color:var(--muted); margin-bottom:10px;">${p.body}</p>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:12.5px; color:var(--muted);">
+          <span>بواسطة: <strong>${p.author}</strong></span>
+          <span>💬 ${p.replies} تعليقات هندسية</span>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function addCommunityPost() {
+    const title = document.getElementById('postTitle').value.trim();
+    const cat = document.getElementById('postCat').value;
+    if (!title) return showToast('يرجى كتابة عنوان الموضوع أولاً');
+    COMMUNITY_POSTS.unshift({
+      author: 'مستخدم MEDNEX الحالي',
+      cat,
+      title,
+      body: 'موضوع جديد مفتوح للنقاش وتبادل الخبرات الهندسية بين أعضاء المنصة.',
+      replies: 0
+    });
+    document.getElementById('postTitle').value = '';
+    renderCommunity();
+    showToast('تم نشر مشاركتك في المجتمع الهندسي بنجاح');
+  }
+
+  // Companies
+  function renderCompanies() {
+    document.getElementById('companiesGrid').innerHTML = COMPANIES_DB.map(c => `
+      <div class="card">
+        <div>
+          <span class="tag success">${c.plan}</span>
+          <h3 style="color:var(--navy);">${c.name}</h3>
+          <p style="font-size:13.5px; color:var(--muted); margin:6px 0;">${c.spec}</p>
+          <div style="font-size:13px;">📍 ${c.city} • 📦 ${c.products} منتج مدرج</div>
+        </div>
+        <button class="btn btn-outline" style="color:var(--navy); border-color:var(--navy); margin-top:12px;" onclick="switchView('marketplace')">زيارة متجر الشركة</button>
+      </div>
+    `).join('');
+  }
+
+  // Multi-Role Dashboards
+  function changeRole(role) {
+    currentRole = role;
+    renderDashboard();
+    switchView('dashboard');
+  }
+
+  function renderDashboard() {
+    const titles = {
+      engineer: ['لوحة تحكم المهندس الطبي', 'إدارة الخدمات المستقلة، الحجوزات، الشهادات، والتدرج المهني'],
+      student: ['لوحة تحكم الطالب', 'متابعة الدورات، الأجهزة المحفوظة، وبناء ملفك المهني الأول'],
+      company: ['لوحة تحكم الشركة والمورد', 'إدارة المتجر، الباقة، طلبات العملاء، واستقطاب المهندسين'],
+      instructor: ['لوحة تحكم المدرب المعتمد', 'إدارة الدورات المنشورة، الطلاب المسجلين، والأرباح'],
+      admin: ['لوحة الإدارة المركزية (Admin Control)', 'توثيق المهندسين والشركات، ضبط نسبة العمولة، ومراقبة المنصة']
+    };
+    document.getElementById('dashTitle').textContent = titles[currentRole][0];
+    document.getElementById('dashSub').textContent = titles[currentRole][1];
+
+    const box = document.getElementById('dashboardContent');
+    if (currentRole === 'admin') {
+      box.innerHTML = `
+        <div class="grid-3" style="margin-bottom:20px;">
+          <div class="card"><h4>إجمالي المستخدمين</h4><h2 style="color:var(--navy);">1,420</h2><span style="font-size:12px; color:var(--success);">+18% هذا الشهر</span></div>
+          <div class="card"><h4>نسبة عمولة المنصة الحالية</h4><h2 style="color:var(--turquoise);">${commissionRate}%</h2>
+            <div style="display:flex; gap:6px; margin-top:8px;">
+              <input type="number" id="commInput" value="${commissionRate}" min="1" max="30" style="width:70px; padding:6px; border:1px solid var(--border); border-radius:6px;" />
+              <button class="btn btn-navy" style="padding:6px 12px;" onclick="updateCommission()">تحديث العمولة</button>
+            </div>
+          </div>
+          <div class="card"><h4>طلبات توثيق بانتظار المراجعة</h4><h2 style="color:var(--warning);">4</h2><span style="font-size:12px;">2 مهندسين • 2 شركات</span></div>
+        </div>
+        <table>
+          <thead><tr><th>الجهة / المهندس</th><th>النوع</th><th>الحالة</th><th>الإجراء</th></tr></thead>
+          <tbody>
+            <tr><td>م. خالد الزروق</td><td>مهندس أجهزة أشعة</td><td>بانتظار اعتماد الشهادات</td><td><button class="btn btn-primary" style="padding:5px 10px;" onclick="showToast('تم توثيق المهندس بنجاح')">توثيق الحساب</button></td></tr>
+            <tr><td>شركة التقنية الحيوية</td><td>مورد أجهزة مختبرات</td><td>مراجعة السجل التجاري</td><td><button class="btn btn-primary" style="padding:5px 10px;" onclick="showToast('تم تفعيل متجر الشركة')">اعتماد المتجر</button></td></tr>
+          </tbody>
+        </table>
+      `;
+    } else if (currentRole === 'company') {
+      box.innerHTML = `
+        <div class="grid-3">
+          <div class="card"><h4>الباقة النشطة</h4><h3 style="color:var(--navy);">Professional</h3><p style="font-size:13px; color:var(--muted);">28 / 100 منتج مستخدم</p></div>
+          <div class="card"><h4>طلبات عروض الأسعار</h4><h3 style="color:var(--turquoise);">19 طلباً جديداً</h3><p style="font-size:13px; color:var(--muted);">معدل الاستجابة: 96%</p></div>
+          <div class="card"><h4>المبيعات عبر MEDNEX</h4><h3 style="color:var(--success);">$14,200</h3><p style="font-size:13px; color:var(--muted);">عمولة المنصة المطبقة: ${commissionRate}%</p></div>
+        </div>
+      `;
+    } else if (currentRole === 'instructor') {
+      box.innerHTML = `
+        <div class="grid-3">
+          <div class="card"><h4>الدورات المنشورة</h4><h3 style="color:var(--navy);">3 دورات هندسية</h3><p style="font-size:13px; color:var(--muted);">متوسط التقييم: 4.9 / 5</p></div>
+          <div class="card"><h4>إجمالي المتدربين</h4><h3 style="color:var(--turquoise);">312 طالباً ومهندساً</h3></div>
+          <div class="card"><h4>أرباح الدورات</h4><h3 style="color:var(--success);">$1,840</h3></div>
+        </div>
+      `;
+    } else {
+      box.innerHTML = `
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="color:var(--navy); margin-bottom:10px;">الشهادات المكتسبة (${completedCerts.length})</h3>
+            <ul style="padding-inline-start:18px;">
+              ${completedCerts.map(c => `<li style="margin-bottom:6px; font-weight:600; color:var(--success);">🎓 ${c}</li>`).join('')}
+            </ul>
+            <button class="btn btn-primary" style="margin-top:12px;" onclick="switchView('academy')">متابعة الدورات في الأكاديمية</button>
+          </div>
+          <div class="card">
+            <h3 style="color:var(--navy); margin-bottom:10px;">الحالة المهنية والصلاحيات</h3>
+            <p style="font-size:14px; margin-bottom:8px;"><strong>المستوى الحالي:</strong> ${currentRole === 'student' ? 'طالب هندسة طبية (Student)' : 'مهندس محترف (Professional Engineer)'}</p>
+            <p style="font-size:13.5px; color:var(--muted);">يحق لك تقديم خدمات الجرد، الفحص الظاهري، والصيانة الوقائية غير التداخلية، مع فتح صلاحيات أجهزة دعم الحياة فور إتمام الاعتماد التخصصي.</p>
+          </div>
+        </div>
+      `;
+    }
+  }
+
+  function updateCommission() {
+    const val = parseFloat(document.getElementById('commInput').value);
+    if (val >= 0 && val <= 50) {
+      commissionRate = val;
+      renderDashboard();
+      showToast(`تم تحديث نسبة عمولة المنصة إلى ${commissionRate}%`);
+    }
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.display = 'block';
+    setTimeout(() => { t.style.display = 'none'; }, 3200);
+  }
+
+  init();
+</script>
+</body>
+</html>
